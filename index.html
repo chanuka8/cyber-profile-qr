@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chanuka Sandun | QR Profile</title>
+<style>
+body{font-family:Inter,Arial;background:#0a0e14;color:white;margin:0;overflow-x:hidden}
+.counter-box{position:fixed;bottom:20px;right:20px;background:#161b22;border:1px solid #00ffcc;padding:14px 18px;border-radius:14px;box-shadow:0 0 25px rgba(0,255,204,.3);display:flex;align-items:center;gap:10px;z-index:999}
+.flag{font-size:26px}
+.welcome{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.loader{width:200px;height:4px;background:#333;margin-top:25px;overflow:hidden}
+.loader span{display:block;height:100%;width:0%;background:#00ffcc;animation:load 3s forwards}
+@keyframes load{to{width:100%}}
+.main{display:none;padding:40px;max-width:900px;margin:auto}
+.card{background:#161b22;border:1px solid #30363d;border-radius:16px;padding:22px;margin:15px 0}
+.links a{display:block;padding:14px;border:1px solid #30363d;border-radius:12px;margin:10px 0;text-decoration:none;color:white}
+.links a:hover{border-color:#00ffcc}
+.back{position:fixed;top:15px;left:15px;border:1px solid #30363d;padding:8px 12px;border-radius:10px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="welcome" id="welcome">
+<h1>Welcome</h1>
+<p>Your QR scan was successful.<br>Welcome to Chanuka Sandun’s profile.</p>
+<div class="loader"><span></span></div>
+<p>Loading...</p>
+</div>
+
+<div class="back" id="backBtn" style="display:none">⬅ Back</div>
+
+<div class="main" id="main">
+<h2>Chanuka Sandun Uswaththa</h2>
+<p>Cybersecurity Undergraduate | SLTC University</p>
+<div class="card">
+📍 Location: Sri Lanka<br>
+📧 Email: chanuka12sandun@gmail.com<br>
+📞 Phone: +94 70 220 0735
+</div>
+<div class="links">
+<a href="https://wa.me/94702200735">WhatsApp</a>
+<a href="mailto:chanuka12sandun@gmail.com">Email</a>
+<a href="https://www.linkedin.com/in/chanukasandun/">LinkedIn</a>
+<a href="https://github.com/chanuka8">GitHub</a>
+<a href="https://www.instagram.com/chanu_00_/">Instagram</a>
+</div>
+</div>
+
+<div class="counter-box">
+<span class="flag" id="flag">🌍</span>
+<span>Scans: <strong id="count">0</strong></span>
+</div>
+
+<script>
+let scans = localStorage.getItem("qrScans");
+if(!scans){scans=1}else{scans=parseInt(scans)+1}
+localStorage.setItem("qrScans", scans)
+document.getElementById("count").textContent=scans
+
+fetch("https://ipapi.co/json/")
+.then(res=>res.json())
+.then(data=>{
+const countryCode = data.country_code
+const flag = countryCode.toUpperCase().replace(/./g,char=>String.fromCodePoint(127397+char.charCodeAt()))
+document.getElementById("flag").textContent=flag
+})
+.catch(()=>{document.getElementById("flag").textContent="🌍"})
+
+setTimeout(()=>{
+document.getElementById("welcome").style.display="none"
+document.getElementById("main").style.display="block"
+document.getElementById("backBtn").style.display="block"
+},3000)
+
+document.getElementById("backBtn").onclick=()=>{
+document.getElementById("main").style.display="none"
+document.getElementById("welcome").style.display="flex"
+setTimeout(()=>{
+document.getElementById("welcome").style.display="none"
+document.getElementById("main").style.display="block"
+},2000)
+}
+
+let startX=0,endX=0
+document.addEventListener("touchstart",e=>{startX=e.touches[0].clientX})
+document.addEventListener("touchend",e=>{
+endX=e.changedTouches[0].clientX
+if(endX-startX>80){document.getElementById("backBtn").click()}
+if(startX-endX>80){window.scrollBy({top:window.innerHeight,behavior:"smooth"})}
+})
+</script>
+</body>
+</html>
